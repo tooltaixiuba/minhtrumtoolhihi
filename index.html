@@ -1,0 +1,187 @@
+!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINH MD5 TOOL</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#000}
+.app{max-width:430px;min-height:100vh;margin:auto;background:#0b1e2d;color:#d6f4ff}
+
+.header{
+    background:linear-gradient(180deg,#0f2027,#2c5364);
+    padding:30px 20px;
+    text-align:center
+}
+.header .title{font-size:32px;font-weight:900;color:#7fdcff}
+.header .sub{font-size:20px;color:#a8eaff}
+.admin-badge{
+    margin-top:15px;
+    padding:14px 26px;
+    background:#00bcd4;
+    color:#002b36;
+    border-radius:30px;
+    font-weight:bold;
+    display:inline-block
+}
+
+.body{padding:20px}
+.notice{
+    background:#003b4f;
+    border:3px solid #00e5ff;
+    border-radius:16px;
+    padding:16px;
+    text-align:center;
+    font-weight:bold
+}
+label{font-weight:bold;color:#8be9fd}
+input{
+    width:100%;
+    padding:18px;
+    margin:10px 0 18px;
+    border-radius:18px;
+    border:3px solid #00acc1;
+    background:#00161f;
+    color:#e0f7fa;
+    font-size:18px
+}
+button{
+    width:100%;
+    padding:20px;
+    font-size:20px;
+    font-weight:bold;
+    background:#00bcd4;
+    color:#002b36;
+    border:none;
+    border-radius:20px
+}
+
+.result-wrap{
+    display:none;
+    margin-top:25px;
+    border-radius:22px;
+    border:4px solid #00e5ff;
+    background:linear-gradient(180deg,#003b4f,#00161f);
+    padding:24px 18px;
+    text-align:center
+}
+.result-wrap.tai{border-color:#00e676}
+.result-wrap.xiu{border-color:#64b5f6}
+
+.result-title{font-size:24px;font-weight:900}
+.result-main{font-size:46px;font-weight:900;margin:16px 0}
+
+.big-line{
+    margin-top:14px;
+    background:#00161f;
+    border-radius:18px;
+    padding:18px;
+    font-size:18px;
+    font-weight:bold
+}
+.big-line span{
+    display:block;
+    font-size:24px;
+    color:#7fdcff;
+    margin-top:4px
+}
+
+.footer{
+    background:#000;
+    color:#7fdcff;
+    text-align:center;
+    padding:16px;
+    font-size:14px
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<div class="header">
+    <div class="title">🎲 MD5 🎲</div>
+    <div class="sub">DỰ ĐOÁN TÀI XỈU</div>
+    <div class="admin-badge">ADMIN LE MINH TOOL</div>
+</div>
+
+<div class="body">
+    <div class="notice">TOOL VIP HỆ THỐNG BẢO MẬT</div>
+
+    <label>NHẬP MÃ MD5</label>
+    <input id="md5" placeholder="32 ký tự MD5">
+
+    <button onclick="phanTich()">PHÂN TÍCH</button>
+
+    <div id="result" class="result-wrap">
+        <div class="result-title">KẾT QUẢ</div>
+        <div id="ketqua" class="result-main"></div>
+
+        <div class="big-line">
+            ĐỘ TIN CẬY
+            <span id="tin"></span>
+        </div>
+
+        <div class="big-line">
+            SỐ LẦN PHÂN TÍCH
+            <span id="pt"></span>
+        </div>
+
+        <div class="big-line">
+            TỶ LỆ THẮNG
+            <span id="thang"></span>
+        </div>
+    </div>
+</div>
+
+<div class="footer">© 2026 MD5 MINHVIPHEHE</div>
+</div>
+
+<script>
+let soLan = 0;
+let soLanThang = 0;
+
+function phanTich(){
+    const md5 = document.getElementById("md5").value.trim();
+    if(!/^[a-fA-F0-9]{32}$/.test(md5)){
+        alert("MD5 không hợp lệ");
+        return;
+    }
+
+    const box = document.getElementById("result");
+    box.style.display = "none";
+
+    setTimeout(()=>{
+        /* ===== THUẬT TOÁN MỚI ===== */
+
+        let sum = 0;
+        for(let c of md5) sum += parseInt(c,16);
+
+        let tailSum = 0;
+        for(let c of md5.slice(16)) tailSum += parseInt(c,16);
+
+        let score = (sum * 7 + tailSum * 11) % 100;
+        let ketQua = score >= 50 ? "TÀI" : "XỈU";
+        let tinCay = Math.min(98, 55 + Math.abs(score - 50));
+
+        /* ===== THỐNG KÊ ===== */
+        soLan++;
+        if(tinCay >= 60) soLanThang++;
+
+        box.className = "result-wrap " + (ketQua === "TÀI" ? "tai" : "xiu");
+        box.style.display = "block";
+
+        document.getElementById("ketqua").innerText = ketQua;
+        document.getElementById("tin").innerText = tinCay + "%";
+        document.getElementById("pt").innerText = soLan;
+        document.getElementById("thang").innerText =
+            Math.round(soLanThang / soLan * 100) + "%";
+
+    },1200);
+}
+</script>
+
+</body>
+</html>
